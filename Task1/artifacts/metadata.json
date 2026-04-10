@@ -1,0 +1,28 @@
+{
+  "model_type": "LinearRegression",
+  "model_version": "1.0.0",
+  "features": [
+    "square_footage",
+    "bedrooms",
+    "bathrooms",
+    "year_built",
+    "lot_size",
+    "distance_to_city_center",
+    "school_rating"
+  ],
+  "intercept": -4442157.373432229,
+  "coefficients": {
+    "square_footage": -174.73127092067037,
+    "bedrooms": -7844.283366301576,
+    "bathrooms": 1068.8015644157174,
+    "year_built": 2220.812583556079,
+    "lot_size": 41.844064275598264,
+    "distance_to_city_center": 19602.871463088293,
+    "school_rating": 25338.600759634468
+  },
+  "metrics": {
+    "mae": 7916.198062089458,
+    "rmse": 10277.047971061214,
+    "r2": 0.9811236825879999
+  }
+}

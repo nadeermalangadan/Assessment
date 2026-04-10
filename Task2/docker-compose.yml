@@ -1,0 +1,24 @@
+version: '3.9'
+services:
+  model-api:
+    build: ./services/model-api
+    ports: ["8000:8000"]
+  estimator-api:
+    build: ./apps/estimator-api
+    ports: ["8001:8001"]
+    environment:
+      MODEL_API_URL: http://model-api:8000
+    depends_on: [model-api]
+  market-api:
+    build: ./apps/market-api
+    ports: ["8080:8080"]
+    environment:
+      MODEL_API_URL: http://model-api:8000
+    depends_on: [model-api]
+  portal-web:
+    build: ./apps/portal-web
+    ports: ["3000:3000"]
+    environment:
+      NEXT_PUBLIC_ESTIMATOR_API_URL: http://localhost:8001
+      NEXT_PUBLIC_MARKET_API_URL: http://localhost:8080
+    depends_on: [estimator-api, market-api]
